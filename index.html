@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSciEd Biology B.2 Teacher Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f7f8;
+      --panel: #ffffff;
+      --ink: #17242a;
+      --muted: #60717a;
+      --teal: #7399a0;
+      --teal-dark: #426c73;
+      --green: #8bbf45;
+      --orange: #f28c28;
+      --blue: #3366aa;
+      --red: #b84c3d;
+      --line: #d9e2e5;
+      --shadow: 0 10px 28px rgba(23,36,42,.10);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+    header { background: linear-gradient(135deg, #5f8991, #6f8586 55%, #2f2724); color: white; padding: 34px 24px 26px; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; opacity: .92; }
+    h1 { margin: 8px 0 8px; font-size: clamp(28px, 4vw, 48px); line-height: 1.05; }
+    .subtitle { max-width: 850px; font-size: 18px; opacity: .96; }
+    .top-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 10px 14px; background: rgba(255,255,255,.16); color: white; text-decoration: none; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn.dark { background: var(--teal-dark); border-color: var(--teal-dark); }
+    main { padding: 24px; }
+    .grid { display: grid; gap: 18px; }
+    .stats { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 22px; }
+    .stat, .card, .toolbar, .detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stat { padding: 18px; }
+    .stat b { display:block; font-size: 32px; color: var(--teal-dark); }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .toolbar { margin: 22px 0; padding: 16px; display: grid; gap: 12px; grid-template-columns: 1.4fr repeat(3, .7fr); align-items: center; }
+    input, select { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; font: inherit; background: white; color: var(--ink); }
+    .layout { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+    .lesson-list { display: grid; gap: 12px; }
+    .card { padding: 16px; cursor: pointer; transition: .18s ease; text-align:left; }
+    .card:hover, .card.active { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 14px 32px rgba(23,36,42,.14); }
+    .lesson-num { color: var(--teal-dark); font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+    .card h3 { margin: 6px 0 8px; font-size: 18px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 700; background: #eef4f5; color: var(--teal-dark); }
+    .pill.green { background:#edf7e5; color:#4d7c24; }
+    .pill.orange { background:#fff2e3; color:#93500e; }
+    .pill.red { background:#fdebea; color:#8d3328; }
+    .detail { padding: 0; overflow: hidden; position: sticky; top: 16px; }
+    .detail-head { padding: 22px; background: #eef4f5; border-bottom: 1px solid var(--line); }
+    .detail-head h2 { margin: 6px 0 8px; font-size: 28px; }
+    .detail-body { padding: 22px; display: grid; gap: 18px; }
+    .section { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; }
+    .section h4 { margin: 0 0 10px; color: var(--teal-dark); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+    details.section summary { cursor: pointer; list-style: none; }
+    details.section summary::-webkit-details-marker { display:none; }
+    details.section summary h4::after { content: " +"; float:right; color:var(--muted); }
+    details.section[open] summary h4::after { content: " –"; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .links a { display:block; color: var(--blue); font-weight: 700; text-decoration: none; margin: 8px 0; }
+    .links a:hover { text-decoration: underline; }
+    .timeline { display:grid; gap: 10px; }
+    .step { padding: 10px 12px; border-left: 4px solid var(--teal); background: #f8fbfb; border-radius: 10px; }
+    .step b { color: var(--teal-dark); }
+    .notice { background:#fff8eb; border:1px solid #f4d6a8; color:#5d4218; padding: 12px 14px; border-radius: 14px; }
+    .resource-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    .resource-btn { display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; border-radius: 12px; background: var(--teal-dark); color: white; text-decoration:none; font-weight:800; padding: 10px; }
+    .sticky-resource { position: sticky; top: 0; z-index: 5; border-radius: 14px; box-shadow: 0 8px 18px rgba(23,36,42,.10); }
+    .checklist { display:grid; gap:8px; }
+    .checklist label { display:flex; gap:9px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#f8fbfb; }
+    .checklist input { width:auto; margin-top:3px; }
+    .timer-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .timer-btn { border:0; border-radius:999px; padding:10px 14px; background:var(--teal-dark); color:white; font-weight:800; cursor:pointer; }
+    .timer-btn.secondary { background:var(--muted); }
+    .timer-display { font-size:30px; font-weight:900; color:var(--teal-dark); min-width:110px; }
+    .talk-move { font-size:18px; font-weight:800; color:var(--teal-dark); padding:12px; background:#f8fbfb; border-radius:12px; border:1px solid var(--line); }
+    .footer-note { color: var(--muted); font-size: 13px; margin: 28px 0 8px; }
+    @media (max-width: 980px) { .toolbar, .layout, .twocol { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .detail { position: static; } }
+    @media (max-width: 560px) { header { padding: 26px 16px 22px; } main { padding: 16px; } .stats { grid-template-columns: 1fr; margin-top: 16px; } .stat b { font-size: 28px; } }
+    @media print { header, .toolbar, .lesson-list { display:none; } main { padding:0; } .layout, .twocol { display:block; } .detail { box-shadow:none; border:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">OpenSciEd High School Biology • Unit B.2</div>
+      <h1>Ecosystems Matter & Energy: Fires</h1>
+      <div class="subtitle">Interactive lesson-by-lesson teacher lookup dashboard for zombie fires, carbon cycling, matter and energy, and fire management solutions.</div>
+      <div class="top-actions">
+        <a class="btn" href="https://www.openscied.org/" target="_blank" rel="noopener">OpenSciEd.org</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1mdDy7tfDh3cUxyfNlO_yp4i0Vs4N_E8B" target="_blank" rel="noopener">Official Unit Drive</a>
+        <button class="btn" onclick="window.print()">Print selected lesson</button>
+        <button class="btn" onclick="resetFilters()">Reset filters</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid stats" aria-label="Unit stats">
+      <div class="stat"><b>12</b><span>Lessons</span></div>
+      <div class="stat"><b>28</b><span>Total class days</span></div>
+      <div class="stat"><b>3</b><span>Lesson sets</span></div>
+      <div class="stat"><b>8+</b><span>NGSS PEs supported</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <input id="search" placeholder="Search lessons, standards, materials, concepts…" oninput="renderLessons()" />
+      <select id="setFilter" onchange="renderLessons()">
+        <option value="all">All lesson sets</option>
+        <option value="Lesson Set 1">Lesson Set 1: Zombie fires</option>
+        <option value="Lesson Set 2">Lesson Set 2: Global carbon cycling</option>
+        <option value="Lesson Set 3">Lesson Set 3: Fire management</option>
+      </select>
+      <select id="typeFilter" onchange="renderLessons()">
+        <option value="all">All lesson types</option>
+        <option value="Anchoring Phenomenon">Anchoring Phenomenon</option>
+        <option value="Investigation">Investigation</option>
+        <option value="Problematizing, Investigation">Problematizing / Investigation</option>
+        <option value="Putting Pieces Together">Putting Pieces Together</option>
+        <option value="Investigation, Putting Pieces Together">Investigation / Putting Pieces Together</option>
+      </select>
+      <select id="standardFilter" onchange="renderLessons()">
+        <option value="all">All NGSS</option>
+        <option value="HS-LS1-5">HS-LS1-5</option>
+        <option value="HS-LS1-6">HS-LS1-6</option>
+        <option value="HS-LS1-7">HS-LS1-7</option>
+        <option value="HS-LS2-3">HS-LS2-3</option>
+        <option value="HS-LS2-4">HS-LS2-4</option>
+        <option value="HS-LS2-5">HS-LS2-5</option>
+        <option value="HS-ESS2-6">HS-ESS2-6</option>
+        <option value="HS-ESS3-6">HS-ESS3-6</option>
+        <option value="HS-ETS1-2">HS-ETS1-2</option>
+      </select>
+    </section>
+
+    <section class="layout">
+      <aside><div id="lessonList" class="lesson-list"></div></aside>
+      <article id="detail" class="detail" aria-live="polite"></article>
+    </section>
+
+    <p class="footer-note">Teacher note: This dashboard summarizes the uploaded OpenSciEd B.2 Teacher Edition for local planning and quick lookup. Always use the official OpenSciEd slides, student handouts, teacher references, and keys when teaching.</p>
+  </main>
+
+<script>
+const DRIVE_FOLDER = "https://drive.google.com/drive/folders/1mdDy7tfDh3cUxyfNlO_yp4i0Vs4N_E8B";
+const unitLinks = [
+  ["Official OpenSciEd B.2 Unit Drive", DRIVE_FOLDER],
+  ["OpenSciEd main site", "https://www.openscied.org/"],
+  ["Safety acknowledgment form", "https://static.nsta.org/pdfs/SafetyAcknowledgmentForm-HighSchool.pdf"]
+];
+
+const lessons = [
+  {n:1,set:"Lesson Set 1",days:3,type:"Anchoring Phenomenon",pages:"Teacher Edition pp. 27–54",standards:["HS-LS2-5","HS-ESS2-6","HS-ESS3-6"],question:"How can fires burn under ice and release so much energy and matter?",phenomenon:"Fires in the Arctic are burning under ice.",do:"Students complete a visual inquiry about zombie fires, share experiences with fire, develop initial models, build a Driving Question Board, and decide to investigate how fires can burn under ice.",figure:["Zombie fires burn under ice throughout the winter.","Peat is burning in thawing permafrost.","Large amounts of carbon enter the air when zombie fires burn.","Zombie fires are not common but are becoming more common."],materials:["zombie fire images/video","science notebooks","initial model template","Driving Question Board materials","sticky notes","chart paper / markers"],flow:["Launch the anchoring phenomenon with visual inquiry.","Elicit student experiences and connections to fires.","Develop initial models of matter and energy in zombie fire systems.","Build the Driving Question Board and navigate to peat/permafrost."],equity:["Invite local/community fire experiences while avoiding pressure to share traumatic stories.","Use visual inquiry to create multiple entry points."],links:unitLinks},
+  {n:2,set:"Lesson Set 1",days:2,type:"Investigation",pages:"Teacher Edition pp. 55–74",standards:["HS-LS1-7","HS-LS2-3","HS-LS2-5"],question:"What is peat and why does it burn so much?",phenomenon:"Burning peat and other fuels releases carbon dioxide and energy.",do:"Students investigate what burns in zombie fires by observing and burning peat and other fuels, then read about relationships between peat and permafrost.",figure:["Energy and matter concepts can explain puzzling observations.","Peat is made from ancient plants and can be used as fuel.","Peat is carbon-based and releases CO₂ when burned.","Peat burns slowly and emits carbon dioxide and energy.","Permafrost is ground that remains frozen for years or centuries.","Thawing Arctic permafrost can reveal peat."],materials:["peat samples","fuel comparison materials","combustion safety setup","CO₂/energy observation materials","permafrost/peat reading","goggles and PPE"],flow:["Review safety before burning materials.","Observe peat and compare fuels.","Collect evidence of energy and carbon dioxide release.","Read about peat/permafrost and develop new questions."],equity:["Use safety callouts and clear lab roles.","Support students in connecting macroscopic observations to molecular matter/energy ideas."],links:unitLinks},
+  {n:3,set:"Lesson Set 1",days:4,type:"Investigation",pages:"Teacher Edition pp. 75–102",standards:["HS-LS1-7","HS-LS2-3","HS-LS2-5"],question:"Why is there so much peat that has not decomposed in the permafrost?",phenomenon:"Peat does not decompose very much in permafrost.",do:"Students use images, models, and a yeast investigation to figure out how temperature and oxygen affect decomposition and cellular respiration.",figure:["Decomposers normally return matter and energy from plants to the atmosphere.","Temperature and oxygen affect decomposition rate.","Cellular respiration is the mechanism of decomposition.","Sugar matter transforms into yeast growth, carbon dioxide, and water.","Cold temperatures and low oxygen slow decomposition in peat/permafrost.","Low decomposition rates allow carbon sinks to form."],materials:["yeast investigation materials","sugar solution","temperature treatments","CO₂ evidence setup","science notebooks","lab safety materials"],flow:["Develop models for why peat persists.","Plan and carry out decomposition/cellular respiration investigation.","Analyze evidence from yeast systems.","Connect low decomposition rates to carbon sink formation."],equity:["Make investigation variables explicit.","Use multiple representations for cellular respiration and matter conservation."],links:unitLinks},
+  {n:4,set:"Lesson Set 1",days:1,type:"Problematizing, Investigation",pages:"Teacher Edition pp. 103–112",standards:["HS-LS1-5","HS-LS1-6","HS-LS2-5"],question:"How did so much plant energy and matter get into the peat in the zombie fire system?",phenomenon:"Solar energy in the Arctic provides energy for photosynthesis.",do:"Students investigate how so much plant matter could have been stored as peat by reading about historical Earth conditions and solar radiation in the Arctic.",figure:["Increased solar radiation in the Arctic increased plants’ ability to capture and store chemical energy in carbon-based compounds.","As solar radiation decreased, many plants died and peat/permafrost formed."],materials:["solar radiation data/images","Earth conditions reading","modeling cards","science notebooks"],flow:["Problematize how abundant plant matter formed in a cold Arctic.","Read and analyze historical Earth conditions.","Connect solar radiation to photosynthesis and plant matter.","Navigate to gathering data about light angle and plant storage."],equity:["Connect to students’ experiences with plant growth locally or at school.","Use visuals to support the idea that Arctic conditions changed over time."],links:unitLinks},
+  {n:5,set:"Lesson Set 1",days:3,type:"Investigation",pages:"Teacher Edition pp. 113–130",standards:["HS-LS1-5","HS-LS1-6","HS-LS2-5"],question:"Could changes in the Earth’s tilt cause more energy and matter to be stored in plants?",phenomenon:"Plants make different amounts of starch when the light angle changes.",do:"Students plan and carry out an investigation to determine how differences in solar energy affect carbon dioxide capture and chemical energy storage in plants.",figure:["More solar radiation can increase carbon capture and chemical energy storage.","Through photosynthesis, plants convert carbon dioxide and water into sugar and oxygen.","More solar energy means more carbon dioxide can be stored as sugar.","Plants convert excess sugar into larger carbon-based molecules such as starch."],materials:["plant/light angle investigation setup","iodine/starch test materials","plant leaves or samples","light source","safety materials","data tables"],flow:["Plan investigation around light angle/available solar energy.","Collect starch evidence.","Use evidence to explain photosynthesis and carbon storage.","Connect Earth tilt to peat matter/energy availability."],equity:["Provide sentence stems for hypothesis language.","Make independent/dependent variables visible."],links:unitLinks},
+  {n:6,set:"Lesson Set 1",days:2,type:"Putting Pieces Together",pages:"Teacher Edition pp. 131–146",standards:["HS-LS1-5","HS-LS1-7","HS-LS2-3","HS-LS2-5","HS-ESS2-6"],question:"How do zombie fires disrupt the flow of energy and cycle of matter in Arctic ecosystems?",phenomenon:"An infrared image shows the heat energy of a zombie fire burning underground.",do:"Students develop a class consensus model and construct an explanation for how zombie fires burn under ice and release carbon, then revise the unit Driving Question.",figure:["Photosynthesis captures sunlight energy and stores it in carbon-based glucose fuel.","Dead Arctic plants accumulated where decomposition was slow.","Peat is layers of partially decomposed plants.","Thawing permafrost exposes peat that can decompose and burn.","Zombie fires burn carbon sinks and release tons of CO₂.","Future thawing may make more stored matter and energy available to burn."],materials:["infrared zombie fire image","class consensus model materials","Progress Tracker","DQB","evidence from Lessons 1–5"],flow:["Review evidence from peat, decomposition, and photosynthesis investigations.","Build consensus model.","Write explanation for zombie fires.","Revise DQB and navigate to other carbon sinks."],equity:["Use evidence cards to support synthesis.","Encourage students to trace matter and energy separately."],links:unitLinks},
+  {n:7,set:"Lesson Set 2",days:2,type:"Investigation",pages:"Teacher Edition pp. 147–166",standards:["HS-LS2-4","HS-LS2-5","HS-ESS2-6","HS-ESS3-6"],question:"What is happening to carbon sinks in other ecosystems?",phenomenon:"Fires are burning in carbon sinks around the world.",do:"Students use case studies to investigate burning carbon sinks, analyze matter and energy movement, and identify historical decisions and conditions that increase fire vulnerability.",figure:["Many ecosystems have carbon sinks created from photosynthesis-driven matter and energy flow into plants.","Climate-related and human-caused factors can make carbon sinks more likely to burn.","Fire increases matter and energy flow from the biosphere to the atmosphere."],materials:["global carbon sink case studies","maps of recent fires","small-group modeling materials","science notebooks"],flow:["Investigate case studies of burning carbon sinks.","Track matter and energy through each system.","Identify common causes: drought, rising temperatures, land use, fire suppression.","Build small-group models and raise questions about consequences."],equity:["Include social and historical context when discussing land-use decisions.","Support respectful discussion of affected communities."],links:unitLinks},
+  {n:8,set:"Lesson Set 2",days:2,type:"Investigation",pages:"Teacher Edition pp. 167–184",standards:["HS-ESS2-6","HS-ESS3-6"],question:"Why should we be concerned that carbon sinks around the world are burning?",phenomenon:"Carbon dioxide from fires in the atmosphere is causing temperature to increase.",do:"Students investigate how increased carbon dioxide affects temperature, develop directional hypotheses, collect evidence, and compare classroom evidence to global data.",figure:["Increased carbon dioxide in air causes increased air temperature.","A directional hypothesis explains how CO₂ concentration affects temperature in a simulated system.","Global data shows a similar CO₂-temperature relationship at the global scale."],materials:["CO₂-temperature investigation setup","bottles or chambers","lamps/thermometers or probes","global data set","data display materials"],flow:["Develop directional hypotheses.","Collect evidence from simulated systems.","Analyze temperature data.","Compare to global scientist-collected data."],equity:["Model hypothesis language explicitly.","Use graph annotations to support interpretation."],links:unitLinks},
+  {n:9,set:"Lesson Set 2",days:2,type:"Investigation, Putting Pieces Together",pages:"Teacher Edition pp. 185–206",standards:["HS-LS2-5","HS-ESS2-6","HS-ESS3-6"],question:"What are the global effects of increased carbon dioxide from fires?",phenomenon:"Fire influences how carbon and energy cycle through Earth’s systems differently than in the past.",do:"Students use a quantitative model to simulate carbon and energy flow through Earth systems and determine how burning carbon sinks can contribute to feedback effects.",figure:["Human actions have shifted carbon and energy balance by burning carbon sinks.","Burning plant-based carbon sinks moves matter and energy from biosphere to atmosphere.","A positive feedback effect occurs when increased CO₂ increases temperature, which increases drought/wildfire risk and releases more CO₂."],materials:["quantitative carbon cycle model","feedback loop diagrams","science notebooks","data/modeling handouts"],flow:["Use quantitative model of Earth systems.","Test whether CO₂ and temperature continue increasing.","Represent positive feedback loops.","Navigate toward managing carbon sinks better."],equity:["Use arrows and labels to distinguish carbon matter from energy flow.","Support interpretation of feedback loops with sentence stems."],links:unitLinks},
+  {n:10,set:"Lesson Set 3",days:3,type:"Investigation",pages:"Teacher Edition pp. 207–228",standards:["HS-LS2-4","HS-LS2-5","HS-ESS3-6","HS-ETS1-2"],question:"How can we help manage the matter and energy in fire systems?",phenomenon:"Successful management of carbon sinks to prevent large wildfires uses a variety of methods that affect the flow of carbon and energy in ecosystems.",do:"Students investigate successful fire management case studies including prescribed burning, cultural burning, restoring grazers, and replanting forests, then examine fire risk in their own community.",figure:["Managing available fuel through prescribed burns, cultural burns, and grazing can reduce built-up energy and matter.","Planting trees can remove CO₂ from the atmosphere and may reduce atmospheric temperature.","Energy and matter flow through producers, consumers, and decomposers in food webs.","Fire management decisions have short- and long-term social and ecological consequences."],materials:["fire management case studies","mathematical representations","community fire risk resources","comparison chart","science notebooks"],flow:["Read case studies of management approaches.","Compare how each affects matter and energy flow.","Use mathematical representations to support claims.","Investigate local/community fire risk."],equity:["Value Indigenous and cultural burning knowledge alongside scientific/engineering approaches.","Make social and ecological trade-offs explicit."],links:unitLinks},
+  {n:11,set:"Lesson Set 3",days:3,type:"Putting Pieces Together",pages:"Teacher Edition pp. 229–246",standards:["HS-ETS1-2","HS-ESS3-6","HS-LS2-4","HS-LS2-5"],question:"What decisions can we make to help manage fire in communities we care about?",phenomenon:"Fire management systems must meet criteria, constraints, and community needs.",do:"Students design fire, matter, and energy management systems for places they care about, break criteria into smaller criteria, seek community knowledge, and revise their designs.",figure:["Criteria need to be broken down to identify who is impacted by decisions.","Fire management decisions involve and impact people at many levels.","Places, lands, and waters are complex, and trade-offs may be needed.","Students can answer many questions from the DQB."],materials:["community management design template","criteria/constraints organizer","community interview or home learning resources","presentation/revision materials"],flow:["Choose a community/place to protect.","Break down criteria and constraints.","Design a management system that balances matter/energy and community needs.","Share, receive feedback, and revise."],equity:["Encourage students to include community knowledge and lived experience.","Support inclusive decision-making across human and nonhuman impacts."],links:unitLinks},
+  {n:12,set:"Lesson Set 3",days:1,type:"Putting Pieces Together",pages:"Teacher Edition pp. 247–252",standards:["HS-LS1-5","HS-LS1-7","HS-LS2-3","HS-LS2-5","HS-ESS2-6"],question:"Can we use everything we have figured out about fires to explain a new phenomenon?",phenomenon:"Massive fish kills happen in the Gulf of Mexico.",do:"Students complete a transfer task about eutrophication in marine ecosystems to demonstrate how matter and energy flow applies to other systems.",figure:["Carbon and oxygen cycle through the Gulf of Mexico system, including hydrosphere, atmosphere, and biosphere.","Temperature and nutrient availability affect system components and can be observed through photosynthesis and carbon dioxide inputs/outputs."],materials:["Gulf of Mexico transfer task","Progress Tracker","science notebooks","optional nitrogen pollution data"],flow:["Review major unit ideas.","Complete the transfer task.","Use evidence from models, data, and investigations to explain a new phenomenon."],equity:["Allow students to reference Progress Trackers and models as sensemaking tools.","Chunk transfer task materials as needed."],links:unitLinks}
+];
+
+let selected = lessons[0].n;
+
+function matches(l) {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const set = document.getElementById('setFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  const standard = document.getElementById('standardFilter').value;
+  const text = JSON.stringify(l).toLowerCase();
+  return (!q || text.includes(q)) && (set === 'all' || l.set === set) && (type === 'all' || l.type === type) && (standard === 'all' || l.standards.includes(standard));
+}
+function renderLessons() {
+  const list = document.getElementById('lessonList');
+  const filtered = lessons.filter(matches);
+  if (!filtered.some(l => l.n === selected) && filtered.length) selected = filtered[0].n;
+  list.innerHTML = filtered.map(l => `
+    <button class="card ${l.n === selected ? 'active' : ''}" onclick="selectLesson(${l.n})" aria-label="Open Lesson ${l.n}">
+      <div class="lesson-num">Lesson ${l.n} • ${l.days} day${l.days > 1 ? 's' : ''}</div>
+      <h3>${l.question}</h3>
+      <div>${l.phenomenon}</div>
+      <div class="meta"><span class="pill">${l.set}</span><span class="pill green">${l.type}</span><span class="pill orange">${l.pages}</span></div>
+    </button>
+  `).join('') || '<div class="notice">No lessons match your filters.</div>';
+  renderDetail();
+}
+function selectLesson(n) { selected = n; renderLessons(); }
+function listItems(arr) { return '<ul>' + arr.map(x => `<li>${x}</li>`).join('') + '</ul>'; }
+function linkItems(arr) { return '<div class="links">' + arr.map(([label,url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('') + '</div>'; }
+function flowItems(arr) { return '<div class="timeline">' + arr.map((x,i) => `<div class="step"><b>${i+1}.</b> ${x}</div>`).join('') + '</div>'; }
+function prepChecklist(l) { return `<div class="checklist">
+  <label><input type="checkbox"> Open official OpenSciEd B.2 lesson materials</label>
+  <label><input type="checkbox"> Review teacher guide pages: ${l.pages}</label>
+  <label><input type="checkbox"> Preview slides</label>
+  <label><input type="checkbox"> Print/share student handouts</label>
+  <label><input type="checkbox"> Prepare materials: ${l.materials.slice(0,4).join(', ')}</label>
+  <label><input type="checkbox"> Review safety, equity, and accessibility supports</label>
+  <label><input type="checkbox"> Prepare exit ticket, assessment, or Progress Tracker update</label>
+</div>`; }
+function literacyItems(l) {
+  const map = {
+    1:['<b>Visual Literacy:</b> Interpret zombie fire images and describe evidence-based observations.','<b>Modeling:</b> Develop initial models using matter and energy language.','<b>Questioning:</b> Generate DQB questions from observed phenomena.'],
+    2:['<b>Lab Literacy:</b> Record observations from burning peat and compare evidence across fuels.','<b>Reading:</b> Identify key ideas in peat/permafrost text.','<b>Vocabulary:</b> Use carbon dioxide, energy, peat, and permafrost accurately.'],
+    3:['<b>Investigation Writing:</b> Plan variables, controls, and evidence for decomposition rate.','<b>Data Literacy:</b> Interpret yeast evidence as cellular respiration.','<b>Explanation:</b> Connect temperature/oxygen to decomposition mechanisms.'],
+    4:['<b>Reading:</b> Extract evidence about past Earth conditions and solar radiation.','<b>Cause/Effect:</b> Explain how changes in sunlight affected plant growth.','<b>Modeling:</b> Revise the peat/permafrost model.'],
+    5:['<b>Hypothesis Writing:</b> Make directional hypotheses about light angle and starch.','<b>Data Literacy:</b> Use starch evidence to reason about photosynthesis.','<b>CER:</b> Support claims about solar energy and stored chemical energy.'],
+    6:['<b>Synthesis Writing:</b> Construct a full explanation for zombie fires.','<b>Modeling:</b> Trace matter and energy through photosynthesis, peat formation, thawing, and burning.','<b>Discussion:</b> Use evidence from multiple investigations.'],
+    7:['<b>Case Study Reading:</b> Identify conditions making carbon sinks vulnerable.','<b>Comparative Reasoning:</b> Compare patterns across ecosystems.','<b>Modeling:</b> Represent matter/energy flow in global carbon sinks.'],
+    8:['<b>Hypothesis Writing:</b> State how changing CO₂ affects temperature.','<b>Graph/Data Literacy:</b> Interpret temperature data from classroom and global systems.','<b>Evidence Talk:</b> Compare evidence from different scales.'],
+    9:['<b>Quantitative Modeling:</b> Use a model to reason about carbon and temperature feedbacks.','<b>Systems Writing:</b> Explain positive feedback using cause-and-effect language.','<b>Argumentation:</b> Support claims about global impacts of fires.'],
+    10:['<b>Case Study Reading:</b> Compare fire management strategies.','<b>Math Literacy:</b> Use representations to support claims about matter and energy.','<b>Trade-Off Analysis:</b> Explain short- and long-term consequences.'],
+    11:['<b>Design Writing:</b> Break criteria into smaller criteria and justify trade-offs.','<b>Community Literacy:</b> Gather and use community knowledge.','<b>Presentation:</b> Share and revise management systems based on feedback.'],
+    12:['<b>Transfer Writing:</b> Apply unit ideas to eutrophication and fish kills.','<b>Evidence Integration:</b> Combine carbon, oxygen, photosynthesis, respiration, and systems reasoning.','<b>Reflection:</b> Explain how matter and energy ideas transfer to a new system.']
+  };
+  return '<ul>' + (map[l.n] || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
+}
+function sentenceStems(l) {
+  const stems = {
+    default:['My claim is that ___ because ___.','The evidence I used was ___.','This shows that ___.','I agree/disagree with ___ because ___.'],
+    data:['I notice a pattern where ___.','The data shows ___ which suggests ___.','When ___ increases, ___ also ___.','This trend might be explained by ___.'],
+    modeling:['In my model, ___ represents ___.','Matter moves from ___ to ___ when ___.','Energy is transferred when ___.','If ___ changes, then ___ will ___ because ___.'],
+    argument:['One possible solution is ___ because ___.','A trade-off to consider is ___.','From the perspective of ___, this matters because ___.','This design meets the criterion of ___ by ___.']
+  };
+  let use = stems.default;
+  if ([3,5,8,9].includes(l.n)) use = stems.data;
+  if ([1,4,6,7,9,12].includes(l.n)) use = stems.modeling;
+  if ([10,11].includes(l.n)) use = stems.argument;
+  return '<ul>' + use.map(s => `<li>${s}</li>`).join('') + '</ul>';
+}
+function renderDetail() {
+  const l = lessons.find(x => x.n === selected) || lessons[0];
+  document.getElementById('detail').innerHTML = `
+    <div class="detail-head">
+      <div class="lesson-num">Lesson ${l.n} • ${l.set} • ${l.type}</div>
+      <h2>${l.question}</h2>
+      <div class="meta"><span class="pill">${l.days} class day${l.days > 1 ? 's' : ''}</span><span class="pill orange">${l.pages}</span>${l.standards.map(s => `<span class="pill green">${s}</span>`).join('')}</div>
+    </div>
+    <div class="detail-body">
+      <div class="section sticky-resource"><h4>Official OpenSciEd Unit Resources</h4><div class="resource-buttons"><a class="resource-btn" href="${DRIVE_FOLDER}" target="_blank">Open Unit Google Drive</a></div><p style="margin:8px 0 0; font-size:13px; color:var(--muted);">Official folder for Unit B.2 slides, handouts, and teacher materials.</p></div>
+      <div class="section"><h4>Today at a Glance</h4><div class="timeline"><div class="step"><b>Objective:</b> ${l.question}</div><div class="step"><b>Focus Activity:</b> ${l.do.split('.')[0]}.</div><div class="step"><b>Success Criteria:</b> Students can explain: ${l.figure[0]}</div><div class="step"><b>Time:</b> ${l.days} class day${l.days>1?'s':''}</div></div></div>
+      <div class="section"><h4>Teacher Moves</h4><ul><li>Ask: “Where is the matter moving in this system?”</li><li>Press: “Where is energy being transferred or stored?”</li><li>Connect: “How does this change our model of the system?”</li><li>Clarify: “What evidence supports that relationship?”</li></ul></div>
+      <div class="section"><h4>Bell Ringer</h4><p><b>Prompt:</b> Before we begin, write one prediction or question connected to today’s lesson question:</p><div class="step">${l.question}</div><p style="margin-bottom:0;"><b>Share-out:</b> Compare with a partner and identify one piece of evidence that would help answer the question.</p></div>
+      <div class="section"><h4>Class Timer</h4><div class="timer-row"><div id="timerDisplay" class="timer-display">00:00</div><button class="timer-btn" data-timer="300">5 min</button><button class="timer-btn" data-timer="600">10 min</button><button class="timer-btn" data-timer="900">15 min</button><button class="timer-btn" data-timer="1200">20 min</button><button class="timer-btn secondary" data-timer-action="stop">Stop</button><button class="timer-btn secondary" data-timer-action="reset">Reset</button></div></div>
+      <div class="section"><h4>Random Talk Move</h4><div id="talkMove" class="talk-move">Click the button for a discussion prompt.</div><div style="margin-top:10px;"><button class="timer-btn" data-talk-move="new">New Talk Move</button></div></div>
+      <div class="notice"><b>Quick planning cue:</b> Download/verify the official teacher guide, slides, student handouts, references, and keys for this lesson through OpenSciEd before teaching.</div>
+      <div class="section"><h4>Phenomenon / Design Problem</h4><p>${l.phenomenon}</p></div>
+      <details class="section" open><summary><h4>What students do</h4></summary><p>${l.do}</p></details>
+      <div class="twocol"><details class="section"><summary><h4>What students figure out</h4></summary>${listItems(l.figure)}</details><details class="section"><summary><h4>Materials & prep lookup</h4></summary>${listItems(l.materials)}</details></div>
+      <details class="section"><summary><h4>Lesson flow snapshot</h4></summary>${flowItems(l.flow)}</details>
+      <div class="twocol"><details class="section"><summary><h4>Equity / accessibility reminders</h4></summary>${listItems(l.equity)}</details><details class="section"><summary><h4>Disciplinary Literacy Strategies</h4></summary>${literacyItems(l)}<div style="margin-top:12px;"><h5 style="margin:0 0 6px; color:var(--teal-dark);">Student Sentence Stems</h5>${sentenceStems(l)}</div></details></div>
+      <div class="twocol"><div class="section"><h4>Daily Prep Checklist</h4>${prepChecklist(l)}</div><div class="section"><h4>OpenSciEd / External Links</h4>${linkItems(l.links)}</div></div>
+    </div>`;
+}
+function resetFilters(){ document.getElementById('search').value=''; document.getElementById('setFilter').value='all'; document.getElementById('typeFilter').value='all'; document.getElementById('standardFilter').value='all'; selected=1; renderLessons(); }
+renderLessons();
+
+let timerId=null, secondsLeft=0;
+function updateDisplay(){ const d=document.getElementById('timerDisplay'); if(!d) return; d.textContent=String(Math.floor(secondsLeft/60)).padStart(2,'0')+':'+String(secondsLeft%60).padStart(2,'0'); }
+function startClassTimer(seconds){ clearInterval(timerId); secondsLeft=seconds; updateDisplay(); timerId=setInterval(()=>{ secondsLeft=Math.max(0,secondsLeft-1); updateDisplay(); if(secondsLeft===0){ clearInterval(timerId); timerId=null;} },1000); }
+function stopClassTimer(){ clearInterval(timerId); timerId=null; }
+function resetClassTimer(){ clearInterval(timerId); timerId=null; secondsLeft=0; updateDisplay(); }
+const talkMoves=['Can you say more about that?','What evidence supports your idea?','Who can add on to that thinking?','Do you agree or disagree? What is your evidence?','How does this connect to our model?','Where is matter moving in this system?','Where is energy being stored or transferred?','What pattern do you notice?','What would happen if one part of the system changed?','What data would help us decide?'];
+function showTalkMove(){ const box=document.getElementById('talkMove'); if(!box) return; box.textContent=talkMoves[Math.floor(Math.random()*talkMoves.length)]; }
+document.addEventListener('click', function(event){ const timerButton=event.target.closest('[data-timer]'); if(timerButton){ event.preventDefault(); startClassTimer(Number(timerButton.getAttribute('data-timer'))); return;} const actionButton=event.target.closest('[data-timer-action]'); if(actionButton){ event.preventDefault(); const a=actionButton.getAttribute('data-timer-action'); if(a==='stop') stopClassTimer(); if(a==='reset') resetClassTimer(); return;} const talkButton=event.target.closest('[data-talk-move]'); if(talkButton){ event.preventDefault(); showTalkMove(); }});
+</script>
+</body>
+</html>
