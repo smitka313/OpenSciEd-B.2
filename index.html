@@ -10,13 +10,12 @@
       --panel: #ffffff;
       --ink: #1f2933;
       --muted: #6b7280;
-      /* Fire-themed palette for Unit B.2 */
-      --teal: #c96b2c;            /* ember orange */
-      --teal-dark: #7a3e1d;       /* burnt umber */
-      --green: #d9a441;           /* warm gold */
-      --orange: #e4572e;          /* flame */
-      --blue: #6b5b95;            /* dusk purple for contrast */
-      --red: #b23a2a;             /* deep red */
+      --teal: #c96b2c;
+      --teal-dark: #7a3e1d;
+      --green: #d9a441;
+      --orange: #e4572e;
+      --blue: #6b5b95;
+      --red: #b23a2a;
       --line: #e5e7eb;
       --shadow: 0 10px 28px rgba(31,41,51,.10);
       --radius: 18px;
@@ -30,7 +29,6 @@
     .subtitle { max-width: 850px; font-size: 18px; opacity: .96; }
     .top-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
     .btn { border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 10px 14px; background: rgba(255,255,255,.16); color: white; text-decoration: none; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn.dark { background: var(--teal-dark); border-color: var(--teal-dark); }
     main { padding: 24px; }
     .grid { display: grid; gap: 18px; }
     .stats { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 22px; }
@@ -43,19 +41,15 @@
     .layout { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
     .lesson-list { display: grid; gap: 12px; }
     .card { padding: 16px; cursor: pointer; transition: .18s ease; text-align:left; }
-    .card:hover, .card.active { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 14px 32px rgba(23,36,42,.14); }
+    .card:hover, .card.active { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 14px 32px rgba(31,41,51,.14); }
     .lesson-num { color: var(--teal-dark); font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
     .card h3 { margin: 6px 0 8px; font-size: 18px; }
     .meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; }
     .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 700; background: #f7efe8; color: var(--teal-dark); }
     .pill.green { background:#fbf3e1; color:#8a5a10; }
     .pill.orange { background:#fdeae3; color:#8d3328; }
-    .pill.red { background:#fdebea; color:#8d3328; }
-    .pill.green { background:#edf7e5; color:#4d7c24; }
-    .pill.orange { background:#fff2e3; color:#93500e; }
-    .pill.red { background:#fdebea; color:#8d3328; }
     .detail { padding: 0; overflow: hidden; position: sticky; top: 16px; }
-    .detail-head { padding: 22px; background: #eef4f5; border-bottom: 1px solid var(--line); }
+    .detail-head { padding: 22px; background: #fff3eb; border-bottom: 1px solid var(--line); }
     .detail-head h2 { margin: 6px 0 8px; font-size: 28px; }
     .detail-body { padding: 22px; display: grid; gap: 18px; }
     .section { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; }
@@ -70,20 +64,20 @@
     .links a { display:block; color: var(--blue); font-weight: 700; text-decoration: none; margin: 8px 0; }
     .links a:hover { text-decoration: underline; }
     .timeline { display:grid; gap: 10px; }
-    .step { padding: 10px 12px; border-left: 4px solid var(--teal); background: #f8fbfb; border-radius: 10px; }
+    .step { padding: 10px 12px; border-left: 4px solid var(--teal); background: #fffaf6; border-radius: 10px; }
     .step b { color: var(--teal-dark); }
     .notice { background:#fff8eb; border:1px solid #f4d6a8; color:#5d4218; padding: 12px 14px; border-radius: 14px; }
     .resource-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
     .resource-btn { display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; border-radius: 12px; background: var(--orange); color: white; text-decoration:none; font-weight:800; padding: 10px; }
-    .sticky-resource { position: sticky; top: 0; z-index: 5; border-radius: 14px; box-shadow: 0 8px 18px rgba(23,36,42,.10); }
+    .sticky-resource { position: sticky; top: 0; z-index: 5; border-radius: 14px; box-shadow: 0 8px 18px rgba(31,41,51,.10); }
     .checklist { display:grid; gap:8px; }
-    .checklist label { display:flex; gap:9px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#f8fbfb; }
+    .checklist label { display:flex; gap:9px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#fffaf6; }
     .checklist input { width:auto; margin-top:3px; }
     .timer-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
     .timer-btn { border:0; border-radius:999px; padding:10px 14px; background:var(--teal-dark); color:white; font-weight:800; cursor:pointer; }
     .timer-btn.secondary { background:var(--muted); }
     .timer-display { font-size:30px; font-weight:900; color:var(--teal-dark); min-width:110px; }
-    .talk-move { font-size:18px; font-weight:800; color:var(--teal-dark); padding:12px; background:#f8fbfb; border-radius:12px; border:1px solid var(--line); }
+    .talk-move { font-size:18px; font-weight:800; color:var(--teal-dark); padding:12px; background:#fffaf6; border-radius:12px; border:1px solid var(--line); }
     .footer-note { color: var(--muted); font-size: 13px; margin: 28px 0 8px; }
     @media (max-width: 980px) { .toolbar, .layout, .twocol { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .detail { position: static; } }
     @media (max-width: 560px) { header { padding: 26px 16px 22px; } main { padding: 16px; } .stats { grid-template-columns: 1fr; margin-top: 16px; } .stat b { font-size: 28px; } }
@@ -148,7 +142,7 @@
       <article id="detail" class="detail" aria-live="polite"></article>
     </section>
 
-    <p class="footer-note">Teacher note: This dashboard summarizes the uploaded OpenSciEd B.2 Teacher Edition for local planning and quick lookup. Always use the official OpenSciEd slides, student handouts, teacher references, and keys when teaching.</p>
+    <p class="footer-note">Teacher note: Rebuilt Unit B.2 dashboard with expanded disciplinary literacy items. Literacy strings use double quotes to reduce JavaScript quote/comma errors.</p>
   </main>
 
 <script>
@@ -174,84 +168,177 @@ const lessons = [
   {n:12,set:"Lesson Set 3",days:1,type:"Putting Pieces Together",pages:"Teacher Edition pp. 247–252",standards:["HS-LS1-5","HS-LS1-7","HS-LS2-3","HS-LS2-5","HS-ESS2-6"],question:"Can we use everything we have figured out about fires to explain a new phenomenon?",phenomenon:"Massive fish kills happen in the Gulf of Mexico.",do:"Students complete a transfer task about eutrophication in marine ecosystems to demonstrate how matter and energy flow applies to other systems.",figure:["Carbon and oxygen cycle through the Gulf of Mexico system, including hydrosphere, atmosphere, and biosphere.","Temperature and nutrient availability affect system components and can be observed through photosynthesis and carbon dioxide inputs/outputs."],materials:["Gulf of Mexico transfer task","Progress Tracker","science notebooks","optional nitrogen pollution data"],flow:["Review major unit ideas.","Complete the transfer task.","Use evidence from models, data, and investigations to explain a new phenomenon."],equity:["Allow students to reference Progress Trackers and models as sensemaking tools.","Chunk transfer task materials as needed."],links:unitLinks}
 ];
 
-let selected = lessons[0].n;
+const expandedLiteracy = {
+  1: [
+    "<b>Visual Literacy:</b> Interpret zombie fire images and videos to separate observations, inferences, and questions.",
+    "<b>Scientific Questioning (DQB):</b> Generate, categorize, and revisit questions about how fires can burn under ice and release matter and energy.",
+    "<b>Modeling Literacy:</b> Develop initial models that represent matter, energy, and system components in zombie fires.",
+    "<b>Systems Literacy:</b> Identify components of the Arctic fire system, including peat, permafrost, oxygen, heat, carbon, and the atmosphere.",
+    "<b>Cause-and-Effect Reasoning:</b> Begin explaining how environmental changes may make hidden fires possible.",
+    "<b>Scientific Communication:</b> Share initial explanations and compare ideas respectfully before the class has a complete answer."
+  ],
+  2: [
+    "<b>Lab Literacy:</b> Record careful observations from burning peat and comparison fuels using precise sensory and measurement language.",
+    "<b>Evidence Evaluation:</b> Distinguish evidence of energy release from evidence of matter transformation during combustion.",
+    "<b>Reading:</b> Extract key ideas from peat and permafrost texts about how ancient plant matter becomes stored carbon.",
+    "<b>Vocabulary in Context:</b> Use peat, permafrost, carbon dioxide, combustion, fuel, and energy accurately after students have experienced the ideas.",
+    "<b>Data Integration:</b> Connect lab observations with reading evidence to explain why peat can burn and release CO₂.",
+    "<b>Argumentation:</b> Support claims about peat as fuel using evidence from observations and text sources.",
+    "<b>Safety Communication:</b> Use clear lab-safety language before, during, and after combustion work."
+  ],
+  3: [
+    "<b>Investigation Writing:</b> Plan variables, controls, and evidence for testing how temperature and oxygen affect decomposition.",
+    "<b>Data Literacy:</b> Interpret yeast evidence as a model for cellular respiration and decomposition.",
+    "<b>Mechanism Explanation:</b> Connect temperature, oxygen, decomposers, cellular respiration, carbon dioxide, and matter cycling.",
+    "<b>Model Critique:</b> Explain how a yeast investigation represents decomposition and where the model has limitations.",
+    "<b>CER Writing:</b> Construct claims about why peat does not decompose quickly in permafrost using investigation evidence.",
+    "<b>Systems Literacy:</b> Trace matter from dead plants through decomposers to the atmosphere.",
+    "<b>Quantitative/Pattern Reasoning:</b> Compare rates or relative amounts of evidence across conditions to support conclusions."
+  ],
+  4: [
+    "<b>Reading:</b> Extract evidence about past Earth conditions, solar radiation, and Arctic plant growth from informational texts and visuals.",
+    "<b>Cause-and-Effect Literacy:</b> Explain how changes in solar energy affected plant growth and stored carbon-based matter.",
+    "<b>Temporal Scale Literacy:</b> Connect changes over long time periods to the formation of peat and permafrost.",
+    "<b>Model Revision:</b> Add solar energy and photosynthesis to models explaining how plant matter accumulated in the Arctic.",
+    "<b>Data/Media Interpretation:</b> Interpret diagrams or data about solar radiation and historical Earth conditions.",
+    "<b>Scientific Questioning:</b> Refine questions from “what burns?” to “how did so much fuel form?”",
+    "<b>Scientific Communication:</b> Explain how energy from the Sun becomes stored as chemical energy in plant matter."
+  ],
+  5: [
+    "<b>Hypothesis Writing:</b> Write directional hypotheses about how light angle or solar energy affects starch production.",
+    "<b>Investigation Literacy:</b> Identify independent variables, dependent variables, controls, and evidence in a photosynthesis investigation.",
+    "<b>Data Literacy:</b> Use starch evidence to reason about carbon dioxide capture and chemical energy storage.",
+    "<b>Structure/Function Language:</b> Explain photosynthesis using carbon dioxide, water, sugar, oxygen, starch, and chemical energy.",
+    "<b>CER Writing:</b> Support claims about Earth’s tilt, solar energy, and stored plant matter using investigation evidence.",
+    "<b>Model Revision:</b> Revise models to show how solar energy is transformed and stored in carbon-based molecules.",
+    "<b>Quantitative Reasoning:</b> Describe increases, decreases, and relationships in evidence without overstating certainty."
+  ],
+  6: [
+    "<b>Synthesis Writing:</b> Combine evidence from peat, decomposition, photosynthesis, permafrost, and combustion into one coherent explanation.",
+    "<b>Consensus Modeling:</b> Build and critique a class model that traces matter and energy through the zombie fire system.",
+    "<b>Matter/Energy Literacy:</b> Use separate language for matter cycling and energy flow rather than blending the two ideas.",
+    "<b>Evidence Integration:</b> Select evidence from multiple investigations to justify each part of the model.",
+    "<b>Scientific Explanation:</b> Explain why zombie fires burn under ice and how they disrupt carbon cycling.",
+    "<b>DQB Literacy:</b> Revisit questions, mark what has been figured out, and identify new questions about carbon sinks.",
+    "<b>Scale Literacy:</b> Connect molecular changes, ecosystem processes, and atmospheric carbon changes."
+  ],
+  7: [
+    "<b>Case Study Reading:</b> Identify relevant evidence about burning carbon sinks from multiple ecosystems and geographic contexts.",
+    "<b>Comparative Reasoning:</b> Compare patterns across carbon sink case studies to identify common causes and differences.",
+    "<b>Matter/Energy Tracking:</b> Trace how carbon-based matter and stored chemical energy move from the biosphere to the atmosphere during fires.",
+    "<b>Systems Literacy:</b> Explain how climate, land use, drought, fire suppression, and ecosystem interactions affect fire vulnerability.",
+    "<b>Historical Context Literacy:</b> Interpret how past human decisions shape present ecosystem conditions and fire risk.",
+    "<b>Modeling:</b> Build small-group system models that represent causes, effects, and feedbacks in different carbon sinks.",
+    "<b>Discussion Literacy:</b> Discuss affected communities and environmental impacts using respectful, evidence-based language."
+  ],
+  8: [
+    "<b>Hypothesis Writing:</b> Develop directional hypotheses about how changing CO₂ concentration affects temperature.",
+    "<b>Experimental Data Literacy:</b> Collect, organize, and interpret temperature data from simulated systems.",
+    "<b>Graph Interpretation:</b> Describe CO₂-temperature relationships using trend language and evidence from data displays.",
+    "<b>Scale Literacy:</b> Compare classroom-scale evidence with global-scale scientific data.",
+    "<b>Evidence Evaluation:</b> Explain how a classroom model supports a claim while recognizing its limitations.",
+    "<b>Causal Reasoning:</b> Explain why increased atmospheric CO₂ can lead to increased temperature.",
+    "<b>Scientific Communication:</b> Use precise language to compare patterns, outliers, and uncertainty in data."
+  ],
+  9: [
+    "<b>Quantitative Modeling:</b> Use a model to reason about carbon movement among Earth systems and changing atmospheric carbon levels.",
+    "<b>Feedback Loop Literacy:</b> Represent and explain positive feedback between CO₂, temperature, drought, wildfire risk, and additional CO₂ release.",
+    "<b>Systems Literacy:</b> Distinguish carbon movement through biosphere, atmosphere, hydrosphere, and geosphere components.",
+    "<b>Cause-and-Effect Chains:</b> Explain multi-step causal relationships rather than single-cause explanations.",
+    "<b>Data/Model Interpretation:</b> Use model outputs to support claims about global effects of burning carbon sinks.",
+    "<b>Argumentation:</b> Use evidence to explain why current carbon and energy cycling differs from past patterns.",
+    "<b>Scale Literacy:</b> Connect local fires to global atmospheric and climate patterns."
+  ],
+  10: [
+    "<b>Case Study Reading:</b> Compare fire management strategies, including prescribed burning, cultural burning, grazing, and replanting.",
+    "<b>Decision Literacy:</b> Evaluate management approaches using criteria, constraints, evidence, and trade-offs.",
+    "<b>Indigenous Knowledge Literacy:</b> Treat cultural burning knowledge as a valid knowledge system and compare it respectfully with other scientific/engineering approaches.",
+    "<b>Mathematical Representation:</b> Use quantitative or visual representations to support claims about matter and energy management.",
+    "<b>Systems Literacy:</b> Predict how changing fuel availability affects fire behavior, carbon cycling, and ecosystem stability.",
+    "<b>Argumentation:</b> Justify which management strategy or combination of strategies is most appropriate for a context.",
+    "<b>Community Connection:</b> Connect scientific ideas about fire to local or regional risk and management decisions."
+  ],
+  11: [
+    "<b>Design Writing:</b> Break broad criteria into specific, usable sub-criteria for evaluating fire management systems.",
+    "<b>Community Literacy:</b> Seek and incorporate community knowledge, values, needs, and constraints into design decisions.",
+    "<b>Trade-Off Analysis:</b> Explain how management decisions can benefit some parts of a system while creating costs or risks elsewhere.",
+    "<b>Argumentation:</b> Defend a management system using evidence, criteria, constraints, and stakeholder perspectives.",
+    "<b>Revision Literacy:</b> Use peer/community feedback to revise design ideas and explain why changes were made.",
+    "<b>Systems Literacy:</b> Balance matter, energy, fire behavior, biodiversity, and human community needs in one design explanation.",
+    "<b>Presentation:</b> Communicate a design recommendation clearly using scientific reasoning and accessible language."
+  ],
+  12: [
+    "<b>Transfer Writing:</b> Apply matter and energy ideas from fires to eutrophication and fish kills in a new ecosystem.",
+    "<b>Evidence Integration:</b> Combine photosynthesis, respiration, decomposition, carbon, oxygen, nutrients, and temperature evidence in one explanation.",
+    "<b>Model Application:</b> Use established models to explain an unfamiliar system and identify where the model needs adjustment.",
+    "<b>Causal Reasoning:</b> Explain multi-step cause-and-effect relationships leading to oxygen changes and fish kills.",
+    "<b>Scale Literacy:</b> Connect microscopic processes, organism survival, ecosystem change, and regional environmental impacts.",
+    "<b>Scientific Generalization:</b> Identify which matter and energy ideas apply across ecosystems and which details are context-specific.",
+    "<b>Scientific Communication:</b> Construct a complete explanation using evidence, reasoning, and accurate vocabulary."
+  ]
+};
 
+let selected = lessons[0].n;
 function matches(l) {
-  const q = document.getElementById('search').value.toLowerCase().trim();
-  const set = document.getElementById('setFilter').value;
-  const type = document.getElementById('typeFilter').value;
-  const standard = document.getElementById('standardFilter').value;
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const set = document.getElementById("setFilter").value;
+  const type = document.getElementById("typeFilter").value;
+  const standard = document.getElementById("standardFilter").value;
   const text = JSON.stringify(l).toLowerCase();
-  return (!q || text.includes(q)) && (set === 'all' || l.set === set) && (type === 'all' || l.type === type) && (standard === 'all' || l.standards.includes(standard));
+  return (!q || text.includes(q)) && (set === "all" || l.set === set) && (type === "all" || l.type === type) && (standard === "all" || l.standards.includes(standard));
 }
 function renderLessons() {
-  const list = document.getElementById('lessonList');
+  const list = document.getElementById("lessonList");
   const filtered = lessons.filter(matches);
   if (!filtered.some(l => l.n === selected) && filtered.length) selected = filtered[0].n;
   list.innerHTML = filtered.map(l => `
-    <button class="card ${l.n === selected ? 'active' : ''}" onclick="selectLesson(${l.n})" aria-label="Open Lesson ${l.n}">
-      <div class="lesson-num">Lesson ${l.n} • ${l.days} day${l.days > 1 ? 's' : ''}</div>
+    <button class="card ${l.n === selected ? "active" : ""}" onclick="selectLesson(${l.n})" aria-label="Open Lesson ${l.n}">
+      <div class="lesson-num">Lesson ${l.n} • ${l.days} day${l.days > 1 ? "s" : ""}</div>
       <h3>${l.question}</h3>
       <div>${l.phenomenon}</div>
       <div class="meta"><span class="pill">${l.set}</span><span class="pill green">${l.type}</span><span class="pill orange">${l.pages}</span></div>
     </button>
-  `).join('') || '<div class="notice">No lessons match your filters.</div>';
+  `).join("") || "<div class=\"notice\">No lessons match your filters.</div>";
   renderDetail();
 }
 function selectLesson(n) { selected = n; renderLessons(); }
-function listItems(arr) { return '<ul>' + arr.map(x => `<li>${x}</li>`).join('') + '</ul>'; }
-function linkItems(arr) { return '<div class="links">' + arr.map(([label,url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('') + '</div>'; }
-function flowItems(arr) { return '<div class="timeline">' + arr.map((x,i) => `<div class="step"><b>${i+1}.</b> ${x}</div>`).join('') + '</div>'; }
+function listItems(arr) { return "<ul>" + arr.map(x => `<li>${x}</li>`).join("") + "</ul>"; }
+function linkItems(arr) { return "<div class=\"links\">" + arr.map(([label,url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join("") + "</div>"; }
+function flowItems(arr) { return "<div class=\"timeline\">" + arr.map((x,i) => `<div class="step"><b>${i+1}.</b> ${x}</div>`).join("") + "</div>"; }
 function prepChecklist(l) { return `<div class="checklist">
   <label><input type="checkbox"> Open official OpenSciEd B.2 lesson materials</label>
   <label><input type="checkbox"> Review teacher guide pages: ${l.pages}</label>
   <label><input type="checkbox"> Preview slides</label>
   <label><input type="checkbox"> Print/share student handouts</label>
-  <label><input type="checkbox"> Prepare materials: ${l.materials.slice(0,4).join(', ')}</label>
+  <label><input type="checkbox"> Prepare materials: ${l.materials.slice(0,4).join(", ")}</label>
   <label><input type="checkbox"> Review safety, equity, and accessibility supports</label>
   <label><input type="checkbox"> Prepare exit ticket, assessment, or Progress Tracker update</label>
 </div>`; }
-function literacyItems(l) {
-  const map = {
-    1:['<b>Visual Literacy:</b> Interpret zombie fire images and describe evidence-based observations.','<b>Modeling:</b> Develop initial models using matter and energy language.','<b>Questioning:</b> Generate DQB questions from observed phenomena.'],
-    2:['<b>Lab Literacy:</b> Record observations from burning peat and compare evidence across fuels.','<b>Reading:</b> Identify key ideas in peat/permafrost text.','<b>Vocabulary:</b> Use carbon dioxide, energy, peat, and permafrost accurately.'],
-    3:['<b>Investigation Writing:</b> Plan variables, controls, and evidence for decomposition rate.','<b>Data Literacy:</b> Interpret yeast evidence as cellular respiration.','<b>Explanation:</b> Connect temperature/oxygen to decomposition mechanisms.'],
-    4:['<b>Reading:</b> Extract evidence about past Earth conditions and solar radiation.','<b>Cause/Effect:</b> Explain how changes in sunlight affected plant growth.','<b>Modeling:</b> Revise the peat/permafrost model.'],
-    5:['<b>Hypothesis Writing:</b> Make directional hypotheses about light angle and starch.','<b>Data Literacy:</b> Use starch evidence to reason about photosynthesis.','<b>CER:</b> Support claims about solar energy and stored chemical energy.'],
-    6:['<b>Synthesis Writing:</b> Construct a full explanation for zombie fires.','<b>Modeling:</b> Trace matter and energy through photosynthesis, peat formation, thawing, and burning.','<b>Discussion:</b> Use evidence from multiple investigations.'],
-    7:['<b>Case Study Reading:</b> Identify conditions making carbon sinks vulnerable.','<b>Comparative Reasoning:</b> Compare patterns across ecosystems.','<b>Modeling:</b> Represent matter/energy flow in global carbon sinks.'],
-    8:['<b>Hypothesis Writing:</b> State how changing CO₂ affects temperature.','<b>Graph/Data Literacy:</b> Interpret temperature data from classroom and global systems.','<b>Evidence Talk:</b> Compare evidence from different scales.'],
-    9:['<b>Quantitative Modeling:</b> Use a model to reason about carbon and temperature feedbacks.','<b>Systems Writing:</b> Explain positive feedback using cause-and-effect language.','<b>Argumentation:</b> Support claims about global impacts of fires.'],
-    10:['<b>Case Study Reading:</b> Compare fire management strategies.','<b>Math Literacy:</b> Use representations to support claims about matter and energy.','<b>Trade-Off Analysis:</b> Explain short- and long-term consequences.'],
-    11:['<b>Design Writing:</b> Break criteria into smaller criteria and justify trade-offs.','<b>Community Literacy:</b> Gather and use community knowledge.','<b>Presentation:</b> Share and revise management systems based on feedback.'],
-    12:['<b>Transfer Writing:</b> Apply unit ideas to eutrophication and fish kills.','<b>Evidence Integration:</b> Combine carbon, oxygen, photosynthesis, respiration, and systems reasoning.','<b>Reflection:</b> Explain how matter and energy ideas transfer to a new system.']
-  };
-  return '<ul>' + (map[l.n] || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
-}
+function literacyItems(l) { return listItems(expandedLiteracy[l.n] || []); }
 function sentenceStems(l) {
   const stems = {
-    default:['My claim is that ___ because ___.','The evidence I used was ___.','This shows that ___.','I agree/disagree with ___ because ___.'],
-    data:['I notice a pattern where ___.','The data shows ___ which suggests ___.','When ___ increases, ___ also ___.','This trend might be explained by ___.'],
-    modeling:['In my model, ___ represents ___.','Matter moves from ___ to ___ when ___.','Energy is transferred when ___.','If ___ changes, then ___ will ___ because ___.'],
-    argument:['One possible solution is ___ because ___.','A trade-off to consider is ___.','From the perspective of ___, this matters because ___.','This design meets the criterion of ___ by ___.']
+    default:["My claim is that ___ because ___.","The evidence I used was ___.","This shows that ___.","I agree/disagree with ___ because ___."],
+    data:["I notice a pattern where ___.","The data show ___, which suggests ___.","When ___ increases, ___ also ___.","This trend might be explained by ___."],
+    modeling:["In my model, ___ represents ___.","Matter moves from ___ to ___ when ___.","Energy is transferred when ___.","If ___ changes, then ___ will ___ because ___."],
+    argument:["One possible solution is ___ because ___.","A trade-off to consider is ___.","From the perspective of ___, this matters because ___.","This design meets the criterion of ___ by ___."]
   };
   let use = stems.default;
   if ([3,5,8,9].includes(l.n)) use = stems.data;
   if ([1,4,6,7,9,12].includes(l.n)) use = stems.modeling;
   if ([10,11].includes(l.n)) use = stems.argument;
-  return '<ul>' + use.map(s => `<li>${s}</li>`).join('') + '</ul>';
+  return listItems(use);
 }
 function renderDetail() {
   const l = lessons.find(x => x.n === selected) || lessons[0];
-  document.getElementById('detail').innerHTML = `
+  document.getElementById("detail").innerHTML = `
     <div class="detail-head">
       <div class="lesson-num">Lesson ${l.n} • ${l.set} • ${l.type}</div>
       <h2>${l.question}</h2>
-      <div class="meta"><span class="pill">${l.days} class day${l.days > 1 ? 's' : ''}</span><span class="pill orange">${l.pages}</span>${l.standards.map(s => `<span class="pill green">${s}</span>`).join('')}</div>
+      <div class="meta"><span class="pill">${l.days} class day${l.days > 1 ? "s" : ""}</span><span class="pill orange">${l.pages}</span>${l.standards.map(s => `<span class="pill green">${s}</span>`).join("")}</div>
     </div>
     <div class="detail-body">
       <div class="section sticky-resource"><h4>Official OpenSciEd Unit Resources</h4><div class="resource-buttons"><a class="resource-btn" href="${DRIVE_FOLDER}" target="_blank">Open Unit Google Drive</a></div><p style="margin:8px 0 0; font-size:13px; color:var(--muted);">Official folder for Unit B.2 slides, handouts, and teacher materials.</p></div>
-      <div class="section"><h4>Today at a Glance</h4><div class="timeline"><div class="step"><b>Objective:</b> ${l.question}</div><div class="step"><b>Focus Activity:</b> ${l.do.split('.')[0]}.</div><div class="step"><b>Success Criteria:</b> Students can explain: ${l.figure[0]}</div><div class="step"><b>Time:</b> ${l.days} class day${l.days>1?'s':''}</div></div></div>
+      <div class="section"><h4>Today at a Glance</h4><div class="timeline"><div class="step"><b>Objective:</b> ${l.question}</div><div class="step"><b>Focus Activity:</b> ${l.do.split(".")[0]}.</div><div class="step"><b>Success Criteria:</b> Students can explain: ${l.figure[0]}</div><div class="step"><b>Time:</b> ${l.days} class day${l.days>1?"s":""}</div></div></div>
       <div class="section"><h4>Teacher Moves</h4><ul><li>Ask: “Where is the matter moving in this system?”</li><li>Press: “Where is energy being transferred or stored?”</li><li>Connect: “How does this change our model of the system?”</li><li>Clarify: “What evidence supports that relationship?”</li></ul></div>
       <div class="section"><h4>Bell Ringer</h4><p><b>Prompt:</b> Before we begin, write one prediction or question connected to today’s lesson question:</p><div class="step">${l.question}</div><p style="margin-bottom:0;"><b>Share-out:</b> Compare with a partner and identify one piece of evidence that would help answer the question.</p></div>
       <div class="section"><h4>Class Timer</h4><div class="timer-row"><div id="timerDisplay" class="timer-display">00:00</div><button class="timer-btn" data-timer="300">5 min</button><button class="timer-btn" data-timer="600">10 min</button><button class="timer-btn" data-timer="900">15 min</button><button class="timer-btn" data-timer="1200">20 min</button><button class="timer-btn secondary" data-timer-action="stop">Stop</button><button class="timer-btn secondary" data-timer-action="reset">Reset</button></div></div>
@@ -265,17 +352,16 @@ function renderDetail() {
       <div class="twocol"><div class="section"><h4>Daily Prep Checklist</h4>${prepChecklist(l)}</div><div class="section"><h4>OpenSciEd / External Links</h4>${linkItems(l.links)}</div></div>
     </div>`;
 }
-function resetFilters(){ document.getElementById('search').value=''; document.getElementById('setFilter').value='all'; document.getElementById('typeFilter').value='all'; document.getElementById('standardFilter').value='all'; selected=1; renderLessons(); }
+function resetFilters(){ document.getElementById("search").value=""; document.getElementById("setFilter").value="all"; document.getElementById("typeFilter").value="all"; document.getElementById("standardFilter").value="all"; selected=1; renderLessons(); }
 renderLessons();
-
 let timerId=null, secondsLeft=0;
-function updateDisplay(){ const d=document.getElementById('timerDisplay'); if(!d) return; d.textContent=String(Math.floor(secondsLeft/60)).padStart(2,'0')+':'+String(secondsLeft%60).padStart(2,'0'); }
+function updateDisplay(){ const d=document.getElementById("timerDisplay"); if(!d) return; d.textContent=String(Math.floor(secondsLeft/60)).padStart(2,"0")+":"+String(secondsLeft%60).padStart(2,"0"); }
 function startClassTimer(seconds){ clearInterval(timerId); secondsLeft=seconds; updateDisplay(); timerId=setInterval(()=>{ secondsLeft=Math.max(0,secondsLeft-1); updateDisplay(); if(secondsLeft===0){ clearInterval(timerId); timerId=null;} },1000); }
 function stopClassTimer(){ clearInterval(timerId); timerId=null; }
 function resetClassTimer(){ clearInterval(timerId); timerId=null; secondsLeft=0; updateDisplay(); }
-const talkMoves=['Can you say more about that?','What evidence supports your idea?','Who can add on to that thinking?','Do you agree or disagree? What is your evidence?','How does this connect to our model?','Where is matter moving in this system?','Where is energy being stored or transferred?','What pattern do you notice?','What would happen if one part of the system changed?','What data would help us decide?'];
-function showTalkMove(){ const box=document.getElementById('talkMove'); if(!box) return; box.textContent=talkMoves[Math.floor(Math.random()*talkMoves.length)]; }
-document.addEventListener('click', function(event){ const timerButton=event.target.closest('[data-timer]'); if(timerButton){ event.preventDefault(); startClassTimer(Number(timerButton.getAttribute('data-timer'))); return;} const actionButton=event.target.closest('[data-timer-action]'); if(actionButton){ event.preventDefault(); const a=actionButton.getAttribute('data-timer-action'); if(a==='stop') stopClassTimer(); if(a==='reset') resetClassTimer(); return;} const talkButton=event.target.closest('[data-talk-move]'); if(talkButton){ event.preventDefault(); showTalkMove(); }});
+const talkMoves=["Can you say more about that?","What evidence supports your idea?","Who can add on to that thinking?","Do you agree or disagree? What is your evidence?","How does this connect to our model?","Where is matter moving in this system?","Where is energy being stored or transferred?","What pattern do you notice?","What would happen if one part of the system changed?","What data would help us decide?"];
+function showTalkMove(){ const box=document.getElementById("talkMove"); if(!box) return; box.textContent=talkMoves[Math.floor(Math.random()*talkMoves.length)]; }
+document.addEventListener("click", function(event){ const timerButton=event.target.closest("[data-timer]"); if(timerButton){ event.preventDefault(); startClassTimer(Number(timerButton.getAttribute("data-timer"))); return;} const actionButton=event.target.closest("[data-timer-action]"); if(actionButton){ event.preventDefault(); const a=actionButton.getAttribute("data-timer-action"); if(a==="stop") stopClassTimer(); if(a==="reset") resetClassTimer(); return;} const talkButton=event.target.closest("[data-talk-move]"); if(talkButton){ event.preventDefault(); showTalkMove(); }});
 </script>
 </body>
 </html>
